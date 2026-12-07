@@ -1,0 +1,60 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 16px; color-scheme: dark; }
+  /* Exhibition mode: larger base size for projectors and distance viewing. */
+  html.exhibition { font-size: 18px; }
+  @media (min-width: 1700px) { html.exhibition { font-size: 20px; } }
+  body {
+    @apply bg-navy-950 text-slate-100 font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgba(47, 107, 255, 0.14), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(34, 211, 238, 0.10), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: rgba(34, 211, 238, 0.35); }
+  *:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; border-radius: 6px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #1f2a44; border-radius: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/[0.08] bg-gradient-to-b from-navy-850/90 to-navy-900/90 backdrop-blur shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)];
+  }
+  .panel-soft { @apply rounded-2xl border border-white/[0.06] bg-white/[0.03]; }
+  .label-caps { @apply text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-cyber-300/80; }
+  .text-gradient { @apply bg-gradient-to-r from-cyber-300 via-cyber-400 to-electric-400 bg-clip-text text-transparent; }
+  .grid-bg {
+    background-image: linear-gradient(rgba(77, 141, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 141, 255, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .hotspot-investigate {
+    @apply cursor-pointer rounded px-0.5 outline outline-2 outline-dashed outline-cyber-400/60 transition hover:bg-cyber-400/15;
+  }
+  .hotspot-flagged { @apply bg-warn-400/25 outline-warn-400 outline-solid; }
+  .hotspot-bad { @apply rounded px-0.5 bg-danger-500/25 outline outline-2 outline-danger-500/80; }
+  .hotspot-good { @apply rounded px-0.5 bg-safe-500/20 outline outline-2 outline-safe-500/70; }
+}
+
+@layer utilities {
+  .outline-solid { outline-style: solid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
