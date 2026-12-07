@@ -241,6 +241,10 @@ Add an object to `src/data/scenarios/phishing.ts` or `genuine.ts`. Mark clickabl
 
 ---
 
+## Running in GitHub Codespaces
+
+Create a Codespace on this repository. It installs everything automatically. Then run `npm start` and open port **5173** from the notification or the PORTS tab. See [TESTING.md](TESTING.md) for a full test checklist.
+
 ## Commands
 
 | Command | What it does |
